@@ -11,23 +11,78 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import About from "./pages/About";
 
+
+function NotFound() {
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <h1 className="text-3xl font-bold text-gray-700">
+        404 - Page Not Found
+      </h1>
+    </div>
+  );
+}
+
+
 function App() {
   return (
     <HashRouter>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/upload" element={<Upload />} />
-          <Route path="/detection" element={<Detection />} />
-          <Route path="/history" element={<History />} />
-          <Route path="/statistics" element={<Statistics />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
-      </Layout>
+
+      <Routes>
+
+        <Route element={<Layout />}>
+
+          <Route
+            path="/"
+            element={<Dashboard />}
+          />
+
+          <Route
+            path="/upload"
+            element={<Upload />}
+          />
+
+          <Route
+            path="/detection"
+            element={<Detection />}
+          />
+
+          <Route
+            path="/history"
+            element={<History />}
+          />
+
+          <Route
+            path="/statistics"
+            element={<Statistics />}
+          />
+
+          <Route
+            path="/reports"
+            element={<Reports />}
+          />
+
+          <Route
+            path="/settings"
+            element={<Settings />}
+          />
+
+          <Route
+            path="/about"
+            element={<About />}
+          />
+
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+
+        </Route>
+
+      </Routes>
+
     </HashRouter>
   );
 }
+
 
 export default App;

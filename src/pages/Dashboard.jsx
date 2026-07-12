@@ -1,6 +1,10 @@
-import DashboardCard from "../components/DashboardCard";
-import RecentSurveys from "../components/RecentSurveys";
-import FishCountChart from "../components/FishCountChart";
+import { useEffect, useState } from "react";
+
+import DashboardCard from "../components/Dashboard/DashboardCard";
+import RecentSurveys from "../components/Dashboard/RecentSurveys";
+import FishCountChart from "../components/Dashboard/FishCountChart";
+
+import { getDashboardStatistics } from "../services/dashboardService";
 
 import {
   FaFish,
@@ -10,6 +14,30 @@ import {
 } from "react-icons/fa";
 
 function Dashboard() {
+  const [stats, setStats] = useState({
+    total_surveys: 0,
+    total_videos: 0,
+    total_fish: 0,
+    accuracy: 0,
+  });
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadDashboard();
+  }, []);
+
+  const loadDashboard = async () => {
+    try {
+      const data = await getDashboardStatistics();
+      setStats(data);
+    } catch (error) {
+      console.error("Failed to load dashboard statistics:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div>
       {/* Page Title */}
@@ -25,33 +53,35 @@ function Dashboard() {
 
       {/* Dashboard Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
         <DashboardCard
           title="Total Surveys"
-          value="24"
+          value={loading ? "..." : stats.total_surveys}
           icon={<FaClipboardList />}
           color="text-blue-500"
         />
 
         <DashboardCard
           title="Videos Processed"
-          value="31"
+          value={loading ? "..." : stats.total_videos}
           icon={<FaVideo />}
           color="text-green-500"
         />
 
         <DashboardCard
           title="Fish Counted"
-          value="2,845"
+          value={loading ? "..." : stats.total_fish}
           icon={<FaFish />}
           color="text-cyan-500"
         />
 
         <DashboardCard
           title="Accuracy"
-          value="96.8%"
+          value={loading ? "..." : `${stats.accuracy}%`}
           icon={<FaChartLine />}
           color="text-yellow-500"
         />
+
       </div>
 
       {/* Bottom Section */}
